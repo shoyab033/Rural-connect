@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Dashboard - RuralConnect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div class="logo-circle">RC</div>
+            <span>RuralConnect</span>
+        </div>
+        <h1 class="dashboard-title">Authorities Dashboard</h1>
+        <div class="auth-info">
+            <span id="authority-role">Sarpanch</span>
+            <button id="logout-btn" class="btn logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-section">
+                <h3>ISSUE MANAGEMENT</h3>
+                <ul class="sidebar-menu">
+                    <li class="active" data-section="pending-issues">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Pending Issues</span>
+                        <span class="item-count" id="pending-count">0</span>
+                    </li>
+                    <li data-section="in-progress-issues">
+                        <i class="fas fa-spinner"></i>
+                        <span>In Progress</span>
+                        <span class="item-count" id="progress-count">1</span>
+                    </li>
+                    <li data-section="resolved-issues">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Resolved</span>
+                        <span class="item-count" id="resolved-count">4</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>CONTENT MANAGEMENT</h3>
+                <ul class="sidebar-menu">
+                    <li data-section="budget-management">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Budget Details</span>
+                    </li>
+                    <li data-section="history-management">
+                        <i class="fas fa-book"></i>
+                        <span>Historical Information</span>
+                    </li>
+                    <li data-section="resources-management">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Resources</span>
+                    </li>
+                    <li data-section="gallery-management">
+                        <i class="fas fa-images"></i>
+                        <span>Gallery</span>
+                    </li>
+                    <li data-section="events-management">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>SETTINGS</h3>
+                <ul class="sidebar-menu">
+                    <li data-section="profile-settings">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Profile Settings</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+        
+        <main class="dashboard-content">
+            <!-- Pending Issues Section -->
+            <section id="pending-issues" class="dashboard-section active">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div>
+                        <h2>Pending Issues</h2>
+                        <p>Review and respond to newly submitted issues from citizens.</p>
+                    </div>
+                </div>
+                
+                <div id="pending-issues-list" class="issues-container">
+                    <!-- Pending issues will be dynamically loaded here -->
+                    <div class="empty-state">
+                        <p>No pending issues at this time.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- In Progress Issues Section -->
+            <section id="in-progress-issues" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-spinner"></i>
+                    </div>
+                    <div>
+                        <h2>In Progress Issues</h2>
+                        <p>Issues that are currently being addressed.</p>
+                    </div>
+                </div>
+                
+                <div class="issues-container" id="in-progress-issues-list">
+                    <!-- In progress issues would be loaded here -->
+                    <div class="issue-card">
+                        <h3>Road Condition Issue</h3>
+                        <div class="issue-meta">
+                            <span>#ROA-20230615</span>
+                            <span>Reported: 15 Jun 2023</span>
+                        </div>
+                        <span class="issue-category road">Road & Transportation</span>
+                        <p class="issue-description">The main road in Ward 5 has several large potholes making it difficult for vehicles to pass.</p>
+                        <div class="issue-detail"><strong>Location:</strong> Main Road, Ward 5</div>
+                        <div class="issue-detail"><strong>Reported By:</strong> +91 9876543210</div>
+                        <div class="issue-actions">
+                            <button class="btn btn-secondary">View Details</button>
+                            <button class="btn btn-primary">Mark Resolved</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Resolved Issues Section -->
+            <section id="resolved-issues" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h2>Resolved Issues</h2>
+                        <p>Issues that have been successfully addressed and completed.</p>
+                    </div>
+                </div>
+                
+                <div class="issues-container" id="resolved-issues-list">
+                    <!-- Resolved issues would be loaded here -->
+                    <div class="issue-card">
+                        <h3>Street Light Repair</h3>
+                        <div class="issue-meta">
+                            <span>#ELE-20230605</span>
+                            <span>Resolved: 12 Jun 2023</span>
+                        </div>
+                        <span class="issue-category electricity">Electricity</span>
+                        <p class="issue-description">Street lights in Ward 3 not functioning for the past week.</p>
+                        <div class="issue-detail"><strong>Location:</strong> Ward 3, Market Area</div>
+                        <div class="issue-detail"><strong>Reported By:</strong> +91 9876543210</div>
+                        <div class="issue-actions">
+                            <button class="btn btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="issue-card">
+                        <h3>Water Supply Disruption</h3>
+                        <div class="issue-meta">
+                            <span>#WAT-20230601</span>
+                            <span>Resolved: 10 Jun 2023</span>
+                        </div>
+                        <span class="issue-category water">Water Supply</span>
+                        <p class="issue-description">No water supply in Ward 2 for the last 3 days.</p>
+                        <div class="issue-detail"><strong>Location:</strong> Ward 2, Residential Area</div>
+                        <div class="issue-detail"><strong>Reported By:</strong> +91 9876543211</div>
+                        <div class="issue-actions">
+                            <button class="btn btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Management Section -->
+            <section id="budget-management" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div>
+                        <h2>Budget Management</h2>
+                        <p>Add, edit or remove budget information visible to the public.</p>
+                    </div>
+                </div>
+                
+                <div class="content-form-container">
+                    <form id="budget-form" class="content-form">
+                        <div class="form-row">
+                            <label for="budget-title">Budget Title</label>
+                            <input type="text" id="budget-title" required placeholder="E.g., Road Development Fund">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="budget-category">Category</label>
+                            <select id="budget-category" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="infrastructure">Infrastructure</option>
+                                <option value="education">Education</option>
+                                <option value="health">Health</option>
+                                <option value="agriculture">Agriculture</option>
+                                <option value="water">Water Supply</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="budget-allocation">Allocation Amount (₹)</label>
+                            <input type="number" id="budget-allocation" required placeholder="Enter amount in rupees">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="budget-spent">Amount Spent (₹)</label>
+                            <input type="number" id="budget-spent" required placeholder="Enter amount in rupees">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="budget-description">Description</label>
+                            <textarea id="budget-description" rows="4" required placeholder="Provide details about this budget allocation"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="budget-projects">Related Projects (comma separated)</label>
+                            <input type="text" id="budget-projects" placeholder="E.g., Main Road Repair, Bridge Construction">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Budget Item</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="content-preview">
+                    <h3>Existing Budget Items</h3>
+                    <div id="budget-items-list" class="preview-grid">
+                        <!-- Budget items will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Gallery Management Section -->
+            <section id="gallery-management" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div>
+                        <h2>Gallery Management</h2>
+                        <p>Upload and manage images for the public gallery.</p>
+                    </div>
+                </div>
+                
+                <div class="content-form-container">
+                    <form id="gallery-form" class="content-form">
+                        <div class="form-row">
+                            <label for="image-title">Image Title</label>
+                            <input type="text" id="image-title" required placeholder="Enter a title for this image">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="image-description">Description</label>
+                            <textarea id="image-description" rows="3" required placeholder="Provide a short description for the image"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label>Upload Image</label>
+                            <div class="file-upload">
+                                <div class="file-upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="file-upload-text">
+                                    <p>Drag & drop or click to browse</p>
+                                    <span>JPG, PNG files up to 5MB</span>
+                                </div>
+                                <input type="file" id="gallery-file-input" accept="image/*" style="display:none" required>
+                            </div>
+                            <div id="gallery-file-preview" class="file-preview"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="image-category">Category</label>
+                            <select id="image-category" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="agriculture">Agriculture</option>
+                                <option value="festivals">Festivals & Celebrations</option>
+                                <option value="landscape">Rural Landscape</option>
+                                <option value="crafts">Traditional Crafts</option>
+                                <option value="people">Village Life & People</option>
+                                <option value="development">Development Projects</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add to Gallery</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="content-preview">
+                    <h3>Existing Gallery Images</h3>
+                    <div id="gallery-preview-list" class="gallery-preview-grid">
+                        <!-- Gallery images will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Events Management Section -->
+            <section id="events-management" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <h2>Events Management</h2>
+                        <p>Create and manage village events visible to the public.</p>
+                    </div>
+                </div>
+                
+                <div class="content-form-container">
+                    <form id="event-form" class="content-form">
+                        <div class="form-row">
+                            <label for="event-title">Event Title</label>
+                            <input type="text" id="event-title" required placeholder="Enter event title">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="event-date">Date</label>
+                            <input type="date" id="event-date" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="event-time">Time</label>
+                            <input type="time" id="event-time" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="event-location">Location</label>
+                            <input type="text" id="event-location" required placeholder="Enter event venue">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label for="event-description">Description</label>
+                            <textarea id="event-description" rows="4" required placeholder="Provide details about the event"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create Event</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="content-preview">
+                    <h3>Upcoming Events</h3>
+                    <div id="events-preview-list" class="preview-grid">
+                        <!-- Events will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Other management sections would follow the same pattern -->
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

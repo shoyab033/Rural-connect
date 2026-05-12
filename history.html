@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - RuralConnect</title>
+    <meta name="description" content="Village history records - RuralConnect" />
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <div class="logo-circle">RC</div>
+                    <span>RuralConnect</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="report-issue.html" class="nav-link report-issue-link"><i class="fas fa-exclamation-circle"></i> Report Issue</a>
+                <a href="events.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a>
+                <a href="budget.html" class="nav-link"><i class="fas fa-money-bill-wave"></i> Budget</a>
+                <a href="history.html" class="nav-link active"><i class="fas fa-book"></i> History</a>
+                <a href="resources.html" class="nav-link"><i class="fas fa-folder-open"></i> Resources</a>
+                <a href="gallery.html" class="nav-link"><i class="fas fa-images"></i> Gallery</a>
+                <a href="login.html" class="btn login-btn" id="login-status-btn">Login</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="history-section py-5">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Village History</h2>
+                    <p>Learn about the rich heritage and historical events of our village.</p>
+                </div>
+
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1950</div>
+                        <div class="timeline-content">
+                            <h3>Village Foundation</h3>
+                            <p>Our village was established in the post-independence era when several families from neighboring regions settled here.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1975</div>
+                        <div class="timeline-content">
+                            <h3>First School Established</h3>
+                            <p>The primary school was built to provide education to village children, marking a significant milestone in our development.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1985</div>
+                        <div class="timeline-content">
+                            <h3>Electrification</h3>
+                            <p>The village received electricity for the first time, transforming daily life and enabling progress.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2000</div>
+                        <div class="timeline-content">
+                            <h3>Water Supply Project</h3>
+                            <p>A major water supply project was completed, providing clean drinking water to all households.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3>Digital Revolution</h3>
+                            <p>The village embraced technology with the establishment of a computer center and internet connectivity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3>RuralConnect Launch</h3>
+                            <p>Our village adopted the RuralConnect platform to strengthen governance and improve community engagement.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dynamic history items will be added here -->
+                <div id="dynamic-history-items" class="history-timeline"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer compact-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>RuralConnect</h3>
+                    <p>Connecting rural communities with digital tools for better governance, transparency, and citizen participation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="report-issue.html">Report Issue</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="budget.html">Budget</a></li>
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Panchayat Office, Village Area, District, State - Pincode</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> contact@ruralconnect.gov.in</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 RuralConnect. All rights reserved. | Developed for Digital India Initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>
